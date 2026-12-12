@@ -65,13 +65,6 @@
             <scope>compile</scope>
           </dependency>
           <dependency>
-            <groupId>com.appreactive</groupId>
-            <artifactId>app-reactive</artifactId>
-            <version>4.0.1</version>
-            <type>jar</type>
-            <scope>compile</scope>
-          </dependency>
-          <dependency>
             <groupId>com.common</groupId>
             <artifactId>common</artifactId>
             <version>4.0.1</version>

@@ -43,7 +43,7 @@ Hệ thống quản lý nhà hàng (đặt bàn, thực đơn, đơn hàng, ca l
 ### Frontend
 
 - **Next.js 16** (App Router), React 19, TypeScript, Tailwind CSS 4
-- Proxy API: `/api/proxy/*` → `BACKEND_URL` (xem `frontend/next.config.ts`)
+- Proxy API: `/api/proxy/*` → `BACKEND_URL`. Dev dùng rewrite trong `frontend/next.config.ts`; production (Cloudflare Pages) dùng `frontend/functions/api/proxy/[[path]].ts`.
 
 ---
 
@@ -57,12 +57,10 @@ Restaurant_Management/
 │   ├── security/            # JWT filter, SecurityConfig, blacklist
 │   ├── handle_exceptions/   # Exception handlers dùng chung
 │   ├── logging/             # Logging module
-│   ├── app-reactive/        # Thử nghiệm WebFlux (phụ, không phải entry chính)
 │   ├── docs/                # Roadmap, DB design, VNPAY
 │   ├── Dockerfile
 │   └── pom.xml
 ├── frontend/                # Next.js customer + staff UI
-├── ENTITIES_DESIGN.txt      # Bản thiết kế entity (tham khảo)
 └── README.md
 ```
 
@@ -75,7 +73,6 @@ Restaurant_Management/
 | `security` | JWT + method security (`@PreAuthorize`) |
 | `handle_exceptions` | Lỗi nghiệp vụ / HTTP thống nhất |
 | `logging` | Cấu hình log |
-| `app-reactive` | Prototype reactive (không dùng cho production chính) |
 
 Luồng code: **Controller → Service → Repository**.
 
@@ -132,7 +129,7 @@ API mặc định: [http://localhost:8080](http://localhost:8080)
 
 ```bash
 cd frontend
-cp .env.example .env.local
+# Tạo frontend/.env (đã gitignore) với nội dung:
 # BACKEND_URL=http://localhost:8080
 
 pnpm install   # hoặc npm install
@@ -141,7 +138,7 @@ pnpm dev       # hoặc npm run dev
 
 UI: [http://localhost:3000](http://localhost:3000)
 
-Trình duyệt gọi `/api/proxy/...`; Next rewrite sang backend.
+Trình duyệt gọi `/api/proxy/...`; dev server rewrite sang backend.
 
 ---
 
@@ -245,7 +242,6 @@ Image chạy WAR executable với profile `prod`, port `8080`.
 | [`backend/docs/database/00_README.md`](backend/docs/database/00_README.md) | Thiết kế DB theo domain |
 | [`backend/docs/PAYMENT_VNPAY.md`](backend/docs/PAYMENT_VNPAY.md) | Thanh toán VNPAY |
 | [`backend/docs/PAYMENT_HELPER_METHODS.md`](backend/docs/PAYMENT_HELPER_METHODS.md) | Helper payment |
-| [`ENTITIES_DESIGN.txt`](ENTITIES_DESIGN.txt) | Bản thiết kế entity gốc |
 
 ---
 
@@ -254,7 +250,6 @@ Image chạy WAR executable với profile `prod`, port `8080`.
 - **Không commit** `application-local.properties`, `.env`, secret VNPAY / JWT.
 - Hard delete hạn chế — ưu tiên đổi `status` / lifecycle.
 - Filter API dùng `@RequestParam` + `Pageable`, không bọc `Map` tùy tiện.
-- `app-reactive` là module phụ; phát triển nghiệp vụ chính trên `backend/app` + `common`.
 
 ---
 
