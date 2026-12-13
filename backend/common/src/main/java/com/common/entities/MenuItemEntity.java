@@ -25,7 +25,7 @@ public class MenuItemEntity extends BaseEntity {
     private String description;
     @Column(name = "price", nullable = false)
     private BigDecimal price;
-    @Column(name = "image", nullable = false)
+    @Column(name = "image", nullable = false, length = 2048)
     private String image;
     @Column(name = "menu_item_status", nullable = false)
     @Enumerated(EnumType.STRING)

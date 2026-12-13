@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { apiFetch, ApiError } from "@/lib/api/client";
+import { apiFetch, ApiError, apiSuccessMessage } from "@/lib/api/client";
 import type { UserModel } from "@/lib/api/types";
 import {
   AuthAlert,
@@ -42,7 +42,7 @@ export function AccountChangePasswordForm({ userId }: Props) {
 
     setPending(true);
     try {
-      await apiFetch<UserModel>(`/users/${userId}/password`, {
+      const res = await apiFetch<UserModel>(`/users/${userId}/password`, {
         method: "PATCH",
         body: JSON.stringify({
           oldPassword,
@@ -53,7 +53,7 @@ export function AccountChangePasswordForm({ userId }: Props) {
       setOldPassword("");
       setNewPassword("");
       setConfirmPassword("");
-      setSuccess("Đã đổi mật khẩu thành công.");
+      setSuccess(apiSuccessMessage(res, "Đã đổi mật khẩu thành công."));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Không thể đổi mật khẩu");
     } finally {

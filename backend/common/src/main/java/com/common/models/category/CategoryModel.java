@@ -23,6 +23,7 @@ public class CategoryModel extends BaseModel{
     @Size(max = 255, message = "validate.category.description.size")
     private String description;
     @NotBlank(message = "validate.category.image.required")
+    @Size(max = 2048, message = "validate.category.image.size")
     private String image;
     @NotNull(message = "validate.category.categoryStatus.required")
     @Enumerated(EnumType.STRING)

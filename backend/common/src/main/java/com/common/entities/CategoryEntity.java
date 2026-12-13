@@ -22,7 +22,7 @@ public class CategoryEntity extends BaseEntity {
     private String name;
     @Column(name = "description")
     private String description;
-    @Column(name = "image", nullable = false)
+    @Column(name = "image", nullable = false, length = 2048)
     private String image;
     @Column(name = "category_status", nullable = false)
     @Enumerated(EnumType.STRING)

@@ -11,7 +11,7 @@ const PHONE_LOCAL_PATTERN = new RegExp(
 export const PHONE_LOCAL_MAX_LENGTH = 10;
 
 export const PHONE_VALIDATION_MESSAGE =
-  "Nhập 9 số (9xxxxxxxx) hoặc 10 số bắt đầu 0 (09xxxxxxxx)";
+  "Số điện thoại không hợp lệ (sau +84: 9 số 9xxxxxxxx hoặc 10 số 09xxxxxxxx).";
 
 export function digitsOnlyPhone(value: string): string {
   return value.replace(/\D/g, "");

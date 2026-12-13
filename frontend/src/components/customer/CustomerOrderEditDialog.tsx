@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { TableNumberSelect } from "@/components/TableNumberSelect";
 import { useRestaurantTables } from "@/hooks/use-restaurant-tables";
-import { apiFetch, ApiError, buildPageParams } from "@/lib/api/client";
+import { apiFetch, ApiError, apiSuccessMessage, buildPageParams } from "@/lib/api/client";
 import type {
   MenuItemModel,
   OrderItemModel,
@@ -140,7 +140,7 @@ export function CustomerOrderEditDialog({ open, order, onClose, onSaved }: Props
     setError(null);
     setSuccessMsg(null);
     try {
-      await apiFetch<OrderModel>(`/orders/${order.id}`, {
+      const res = await apiFetch<OrderModel>(`/orders/${order.id}`, {
         method: "PATCH",
         body: JSON.stringify({
           ...(needsTable ? { tableNumber } : {}),
@@ -148,7 +148,7 @@ export function CustomerOrderEditDialog({ open, order, onClose, onSaved }: Props
           notes: notes.trim() || null,
         }),
       });
-      setSuccessMsg("Đã lưu thông tin đơn.");
+      setSuccessMsg(apiSuccessMessage(res, "Đã lưu thông tin đơn."));
       onSaved();
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Lưu thông tin đơn thất bại");
@@ -164,14 +164,14 @@ export function CustomerOrderEditDialog({ open, order, onClose, onSaved }: Props
     setError(null);
     setSuccessMsg(null);
     try {
-      await apiFetch<OrderItemModel>(`/order-items/${itemId}`, {
+      const res = await apiFetch<OrderItemModel>(`/order-items/${itemId}`, {
         method: "PATCH",
         body: JSON.stringify({
           quantity: draft.quantity,
           specialInstructions: draft.specialInstructions.trim() || null,
         }),
       });
-      setSuccessMsg("Đã lưu món.");
+      setSuccessMsg(apiSuccessMessage(res, "Đã lưu món."));
       await loadItems();
       onSaved();
     } catch (e) {
@@ -187,7 +187,7 @@ export function CustomerOrderEditDialog({ open, order, onClose, onSaved }: Props
     setError(null);
     setSuccessMsg(null);
     try {
-      await apiFetch<OrderItemModel[]>("/order-items", {
+      const res = await apiFetch<OrderItemModel[]>("/order-items", {
         method: "POST",
         body: JSON.stringify([
           {
@@ -199,7 +199,7 @@ export function CustomerOrderEditDialog({ open, order, onClose, onSaved }: Props
       });
       setAddMenuItemName("");
       setAddQty(1);
-      setSuccessMsg("Đã thêm món vào đơn.");
+      setSuccessMsg(apiSuccessMessage(res, "Đã thêm món vào đơn."));
       await loadItems();
       onSaved();
     } catch (e) {

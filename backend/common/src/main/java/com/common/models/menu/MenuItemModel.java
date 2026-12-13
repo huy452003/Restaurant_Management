@@ -29,6 +29,7 @@ public class MenuItemModel extends BaseModel{
     @DecimalMin(value = "0", message = "validate.menuItem.price.min")
     private BigDecimal price;
     @NotBlank(message = "validate.menuItem.image.required")
+    @Size(max = 2048, message = "validate.menuItem.image.size")
     private String image;
     @NotBlank(message = "validate.menuItem.categoryName.required")
     private String categoryName;

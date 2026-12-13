@@ -138,7 +138,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     // kiểm tra endpoint có phải là public không
     private boolean isPublicEndpoint(String uri) {
-        return uri.endsWith("/register")
+        return uri.endsWith("/health")
+            || uri.endsWith("/register")
             || uri.endsWith("/login")
             // POST /users/logout cần JWT để blacklist + @PreAuthorize — không skip ở đây
             || uri.contains("/public/")

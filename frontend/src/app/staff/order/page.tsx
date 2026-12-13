@@ -9,7 +9,7 @@ import { useAuth } from "@/context/auth-context";
 import { usePaginatedList } from "@/hooks/use-paginated-list";
 import { useRestaurantTables } from "@/hooks/use-restaurant-tables";
 import { useServeCart } from "@/hooks/use-serve-cart";
-import { apiFetch, ApiError, buildPageParams } from "@/lib/api/client";
+import { apiFetch, ApiError, apiSuccessMessage, buildPageParams } from "@/lib/api/client";
 import type { CategoryModel, MenuItemModel, OrderModel, PaginatedResponse, UserRole } from "@/lib/api/types";
 import type { FilterValues } from "@/lib/list/utils";
 
@@ -153,11 +153,11 @@ export default function StaffOrderPage() {
           })),
         ),
       });
-      await apiFetch<OrderModel>(`/orders/submit/${order.id}`, { method: "PATCH" });
+      const submitRes = await apiFetch<OrderModel>(`/orders/submit/${order.id}`, { method: "PATCH" });
       clearCart();
       setNotes("");
       setLastOrderNumber(orderNumber);
-      setMessage(`Đã gửi đơn ${orderNumber} tới bếp.`);
+      setMessage(apiSuccessMessage(submitRes, `Đã gửi đơn ${orderNumber} tới bếp.`));
       void reloadTables();
     } catch (e) {
       setMessage(e instanceof ApiError ? e.message : "Không gửi được đơn");

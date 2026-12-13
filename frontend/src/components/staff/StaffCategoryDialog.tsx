@@ -66,12 +66,12 @@ export function StaffCategoryDialog({ open, mode, row, onClose, onSaved }: Staff
     setError(null);
     const trimmed = name.trim();
     if (trimmed.length < 3 || trimmed.length > 50) {
-      setError("Tên danh mục cần 3–50 ký tự");
+      setError("Tên danh mục món ăn phải có độ dài từ 3 đến 50 ký tự.");
       return;
     }
     const img = image.trim();
     if (!img) {
-      setError("Đường dẫn ảnh không được để trống");
+      setError("Ảnh danh mục món ăn là bắt buộc.");
       return;
     }
     const desc = description.trim().slice(0, 255);
@@ -160,7 +160,7 @@ export function StaffCategoryDialog({ open, mode, row, onClose, onSaved }: Staff
 
           <label className="block text-xs font-medium text-stone-600">
             Ảnh (URL)
-            <input className={fieldClass} value={image} onChange={(e) => setImage(e.target.value)} required />
+            <input className={fieldClass} value={image} onChange={(e) => setImage(e.target.value)} required maxLength={2048} />
           </label>
 
           <label className="block text-xs font-medium text-stone-600">

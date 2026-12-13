@@ -2,7 +2,7 @@
 export const ALLOWED_USER_EMAIL_DOMAINS = ["gmail.com", "outlook.com", "outlook.com.vn"] as const;
 
 export const USER_EMAIL_DOMAIN_MESSAGE =
-  "Chỉ chấp nhận email @gmail.com, @outlook.com hoặc @outlook.com.vn";
+  "Chỉ chấp nhận email @gmail.com, @outlook.com hoặc @outlook.com.vn.";
 
 export function getEmailDomain(email: string): string | null {
   const at = email.lastIndexOf("@");

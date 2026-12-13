@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/auth-context";
-import { apiFetch, ApiError } from "@/lib/api/client";
+import { apiFetch, ApiError, apiSuccessMessage } from "@/lib/api/client";
 import type { Gender, UserModel } from "@/lib/api/types";
 import { BirthDateInput } from "@/components/BirthDateInput";
 import { AuthCenteredLayout } from "@/components/auth/AuthCenteredLayout";
@@ -111,7 +111,7 @@ export default function AccountPage() {
         birth: updated.birth,
         address: updated.address,
       });
-      setSuccess("Đã lưu thông tin tài khoản.");
+      setSuccess(apiSuccessMessage(res, "Đã lưu thông tin tài khoản."));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Không thể cập nhật tài khoản");
     } finally {

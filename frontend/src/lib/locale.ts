@@ -4,8 +4,8 @@ export const APP_LOCALE_STORAGE_KEY = "restaurant-ui-locale";
 
 export type AppLocale = "vi" | "en";
 
-/** Mặc định EN — khớp message chi tiết tiếng Anh từ service; user chọn VI để backend trả bản dịch. */
-export const DEFAULT_APP_LOCALE: AppLocale = "en";
+/** Mặc định VI — UI và nghiệp vụ dùng tiếng Việt, khớp bản dịch backend; user chọn EN để nhận message tiếng Anh. */
+export const DEFAULT_APP_LOCALE: AppLocale = "vi";
 
 export function isAppLocale(v: string | null | undefined): v is AppLocale {
   return v === "vi" || v === "en";

@@ -74,7 +74,7 @@ export function StaffMenuItemCreateDialog({ open, onClose, onSaved }: Props) {
     setError(null);
     const trimmed = name.trim();
     if (trimmed.length < 3 || trimmed.length > 100) {
-      setError("Tên món cần 3–100 ký tự");
+      setError("Tên món ăn phải có độ dài từ 3 đến 100 ký tự.");
       return;
     }
     const priceResult = parseMenuPriceFromDigits(priceDigits);
@@ -84,11 +84,11 @@ export function StaffMenuItemCreateDialog({ open, onClose, onSaved }: Props) {
     }
     const img = image.trim();
     if (!img) {
-      setError("Ảnh (URL) không được để trống");
+      setError("Ảnh món ăn là bắt buộc.");
       return;
     }
     if (!categoryName.trim()) {
-      setError("Chọn danh mục");
+      setError("Tên danh mục món ăn là bắt buộc.");
       return;
     }
     const desc = description.trim().slice(0, 255);
@@ -170,7 +170,7 @@ export function StaffMenuItemCreateDialog({ open, onClose, onSaved }: Props) {
 
           <label className="block text-xs font-medium text-stone-600">
             Ảnh (URL)
-            <input className={fieldClass} value={image} onChange={(e) => setImage(e.target.value)} required />
+            <input className={fieldClass} value={image} onChange={(e) => setImage(e.target.value)} required maxLength={2048} />
           </label>
 
           <label className="block text-xs font-medium text-stone-600">
