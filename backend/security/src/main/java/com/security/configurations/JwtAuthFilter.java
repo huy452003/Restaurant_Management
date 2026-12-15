@@ -145,7 +145,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             || uri.contains("/public/")
             || uri.contains("/payments/vnpay/return")
             || uri.contains("/payments/vnpay/ipn")
-            || uri.contains("/menu-items/filters");
+            || uri.contains("/menu-items/filters")
+            || uri.contains("/categories/filters");
     }
 
 }

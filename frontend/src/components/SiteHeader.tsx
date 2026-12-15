@@ -20,7 +20,7 @@ type NavItem = {
 const nav: NavItem[] = [
   { href: "/", label: "Trang chủ" },
   { href: "/about", label: "Về chúng tôi" },
-  { href: "/menu", label: "Thực đơn", auth: true },
+  { href: "/menu", label: "Thực đơn" },
   { href: "/reservations", label: "Đặt bàn", auth: true },
 ];
 

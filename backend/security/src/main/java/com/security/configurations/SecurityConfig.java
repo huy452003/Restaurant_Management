@@ -31,7 +31,8 @@ public class SecurityConfig {
                     "/users/public/**",
                     "/payments/vnpay/return",
                     "/payments/vnpay/ipn",
-                    "/menu-items/filters"
+                    "/menu-items/filters",
+                    "/categories/filters"
                 ).permitAll()
                 .anyRequest().authenticated()
             )

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { PaginationBar } from "@/components/list/PaginationBar";
 import { useAuth } from "@/context/auth-context";
@@ -17,11 +17,11 @@ const AVAILABLE_FILTER = { menuItemStatus: "AVAILABLE" };
 export default function MenuPage() {
   const { user, loading: authLoading } = useAuth();
   const { addItem } = useCart();
-  const router = useRouter();
   const [categories, setCategories] = useState<CategoryModel[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [categoriesError, setCategoriesError] = useState<string | null>(null);
   const [loadingCategories, setLoadingCategories] = useState(true);
+  const [loginNotice, setLoginNotice] = useState<string | null>(null);
 
   const {
     rows: items,
@@ -41,10 +41,6 @@ export default function MenuPage() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (!user) {
-      router.replace("/login?next=/menu");
-      return;
-    }
     loadInitial();
     let cancelled = false;
     (async () => {
@@ -52,7 +48,9 @@ export default function MenuPage() {
       setCategoriesError(null);
       try {
         const catQs = buildPageParams(0, 100, { categoryStatus: "AVAILABLE" });
-        const catRes = await apiFetch<PaginatedResponse<CategoryModel>>(`/categories/filters?${catQs}`);
+        const catRes = await apiFetch<PaginatedResponse<CategoryModel>>(`/categories/filters?${catQs}`, {
+          auth: false,
+        });
         if (!cancelled) {
           setCategories(catRes.data.content ?? []);
         }
@@ -67,9 +65,19 @@ export default function MenuPage() {
     return () => {
       cancelled = true;
     };
-  }, [user, authLoading, router, loadInitial]);
+  }, [authLoading, loadInitial]);
 
-  const addToCart = useCallback((item: MenuItemModel) => addItem(item), [addItem]);
+  const addToCart = useCallback(
+    (item: MenuItemModel) => {
+      if (!user) {
+        setLoginNotice("Vui lòng đăng nhập để thêm món vào giỏ hàng.");
+        return;
+      }
+      setLoginNotice(null);
+      addItem(item);
+    },
+    [addItem, user],
+  );
 
   function selectCategory(name: string | null) {
     setSelectedCategory(name);
@@ -83,7 +91,7 @@ export default function MenuPage() {
   const fetchError = itemsError ?? categoriesError;
   const loadingMenu = loadingCategories || (loadingItems && items.length === 0);
 
-  if (authLoading || !user) {
+  if (authLoading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center text-muted">
         Đang kiểm tra phiên đăng nhập…
@@ -97,6 +105,18 @@ export default function MenuPage() {
         title="Thực đơn"
         subtitle="Chọn món yêu thích và thêm vào giỏ — giao diện thẻ sản phẩm ấm áp, dễ duyệt."
       />
+
+      {loginNotice ? (
+        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">
+          <span>{loginNotice}</span>
+          <Link
+            href="/login?next=/menu"
+            className="font-semibold underline underline-offset-2 hover:text-amber-950"
+          >
+            Đăng nhập ngay
+          </Link>
+        </div>
+      ) : null}
 
       {fetchError ? (
         <p className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-800 ring-1 ring-red-100">{fetchError}</p>

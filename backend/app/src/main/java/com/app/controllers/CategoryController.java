@@ -55,7 +55,6 @@ public class CategoryController {
     }
 
     @GetMapping("/filters")
-    @PreAuthorize("isAuthenticated()")
     @RateLimiter(name = "controller-public-read", fallbackMethod = "filtersFallback")
     public ResponseEntity<Response<PaginatedResponse<CategoryModel>>> filters(
         Locale locale,
